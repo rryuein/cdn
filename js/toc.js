@@ -22,6 +22,19 @@ function initToc() {
     var d = active.getBoundingClientRect().top - first.getBoundingClientRect().top;
     $('.toc-container').scrollTop(d - 40);
   });
+  
+  //没有目录内容时输出
+  var withoutToc = document.querySelector('.toc-list')
+  var p = document.createElement('p')
+  var img = document.createElement('img')
+  img.src = 'https://cdn.jsdelivr.net/gh/rryuein/cdn/img/other/valinebg.webp'
+  p.textContent = '文章没有目录哦~'
+  p.style.cssText = 'text-align:center; font-size:1.2rem;'
+  img.style.cssText = 'width:120%; margin-left:-10px; margin-top:1rem;'
+  if(!withoutToc){
+    document.querySelector('.toc').appendChild(p)
+    document.querySelector('.toc').appendChild(img)
+  }
 }
 
 $(document).ready(initToc);                 // ① 首屏
